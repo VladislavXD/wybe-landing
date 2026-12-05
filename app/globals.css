@@ -1,0 +1,371 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Wybe design tokens.
+   Значения взяты из продукта (trackup-app/client/app/globals.css,
+   components/guest/tokens.ts), чтобы лендинг был «из одной семьи»
+   с гостевым приложением.
+------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Фоны и поверхности */
+  --color-wy-bg: #0d0c10;
+  --color-wy-deep: #0b0b0c;
+  --color-wy-surface: #141415;
+  --color-wy-surface-alt: #121116;
+  --color-wy-raised: #16151b;
+  --color-wy-line: rgba(255, 255, 255, 0.08);
+  --color-wy-line-strong: rgba(255, 255, 255, 0.12);
+  --color-wy-divider: #262629;
+
+  /* Текст */
+  --color-wy-cream: #f2efe9;
+  --color-wy-text-2: #b4afbb;
+  --color-wy-muted: #a9a5b1;
+  --color-wy-subtle: #6b6b73;
+  --color-wy-ink: #16151b;
+
+  /* Акцент и палитра ореолов */
+  --color-wy-sand: #ebc6a0;
+  --color-wy-sand-muted: #c4a58d;
+  --color-wy-rose: #b5646f;
+  --color-wy-plum: #5b4ba8;
+  --color-wy-teal: #2f7f79;
+  --color-wy-lavender: #8e86d9;
+
+  /* Статусы */
+  --color-wy-ok: #5fd39a;
+  --color-wy-bad: #f08a7e;
+
+  --radius-card: 20px;
+  --radius-phone: 40px;
+
+  /* shadcn compatibility */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root,
+.dark {
+  --background: #0d0c10;
+  --foreground: #f2efe9;
+  --card: #141415;
+  --card-foreground: #f2efe9;
+  --popover: #141415;
+  --popover-foreground: #f2efe9;
+  --primary: #f2efe9;
+  --primary-foreground: #16151b;
+  --secondary: #16151b;
+  --secondary-foreground: #f2efe9;
+  --muted: #16151b;
+  --muted-foreground: #a9a5b1;
+  --accent: #ebc6a0;
+  --accent-foreground: #16151b;
+  --destructive: #f08a7e;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #ebc6a0;
+  --radius: 0.75rem;
+}
+
+/* Шрифты подключены через @fontsource-variable (см. app/layout.tsx) */
+:root {
+  --font-manrope: "Manrope Variable";
+  --font-geist-mono: "Geist Mono Variable";
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: #ebc6a0;
+    color: #16151b;
+  }
+  :focus-visible {
+    outline: 2px solid #ebc6a0;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Компоненты
+------------------------------------------------------------------- */
+@layer components {
+  .wy-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .wy-container {
+      padding-inline: 32px;
+    }
+  }
+
+  /* Главная кнопка — кремовая, как в гостевом приложении */
+  .wy-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 54px;
+    padding-inline: 26px;
+    border-radius: 999px;
+    background: #f2efe9;
+    color: #16151b;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 10px 36px -8px rgba(235, 198, 160, 0.35);
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.25s ease;
+  }
+  .wy-btn-primary:hover {
+    background: #ffffff;
+    transform: translateY(-1px);
+  }
+  .wy-btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .wy-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 54px;
+    padding-inline: 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f2efe9;
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .wy-btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .wy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(20, 20, 21, 0.6);
+    color: #b4afbb;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .wy-card {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #141415;
+  }
+
+  /* Мелкая подпись секции, как «Популярно сейчас» */
+  .wy-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(235, 198, 160, 0.75);
+  }
+
+  .wy-h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #f2efe9;
+    text-wrap: balance;
+  }
+
+  .wy-num {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Анимации (только transform / opacity)
+------------------------------------------------------------------- */
+@keyframes wy-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, 30px, 0) scale(1.06); }
+}
+@keyframes wy-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-50px, -24px, 0) scale(1.04); }
+}
+@keyframes wy-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -36px, 0) scale(1.05); }
+}
+@keyframes wy-floaty {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+@keyframes wy-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes wy-live-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes wy-ring {
+  0% { transform: scale(0.3); opacity: 0.75; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+/* Телефон подносится к NFC-метке: приблизился, замер, ушёл */
+@keyframes wy-tap {
+  0%, 8% { transform: translate3d(70px, 46px, 0) rotate(10deg); opacity: 0; }
+  24% { transform: translate3d(8px, 6px, 0) rotate(2deg); opacity: 1; }
+  34%, 66% { transform: translate3d(-6px, -2px, 0) rotate(0deg); opacity: 1; }
+  86%, 100% { transform: translate3d(70px, 46px, 0) rotate(10deg); opacity: 0; }
+}
+@keyframes wy-toast {
+  0%, 30% { transform: translate3d(0, 10px, 0) scale(0.9); opacity: 0; }
+  40%, 66% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  78%, 100% { transform: translate3d(0, -6px, 0) scale(0.96); opacity: 0; }
+}
+@keyframes wy-slider {
+  0%, 100% { left: 22%; }
+  50% { left: 68%; }
+}
+@keyframes wy-check-cycle {
+  0%, 12% { opacity: 0.25; transform: scale(0.85); }
+  22%, 84% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.25; transform: scale(0.85); }
+}
+@keyframes wy-orbit {
+  to { transform: rotate(360deg); }
+}
+
+.wy-floaty { animation: wy-floaty 6s ease-in-out infinite; }
+.wy-floaty-delayed { animation: wy-floaty 7s ease-in-out 1.2s infinite; }
+.wy-live-dot { animation: wy-live-dot 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Range-слайдер калькулятора
+------------------------------------------------------------------- */
+.wy-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+.wy-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #ebc6a0 var(--wy-range-pct, 50%), rgba(255, 255, 255, 0.1) var(--wy-range-pct, 50%));
+}
+.wy-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.wy-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #ebc6a0;
+}
+.wy-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #f2efe9;
+  border: 0;
+  box-shadow: 0 0 0 6px rgba(235, 198, 160, 0.15), 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.2s ease;
+}
+.wy-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #f2efe9;
+  border: 0;
+  box-shadow: 0 0 0 6px rgba(235, 198, 160, 0.15), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+.wy-range:hover::-webkit-slider-thumb,
+.wy-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 9px rgba(235, 198, 160, 0.22), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+.wy-range:focus-visible {
+  outline: none;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
